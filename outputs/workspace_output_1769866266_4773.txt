@@ -1,0 +1,59 @@
+Dados carregados com sucesso!
+
+Shape do arquivo com peso fetal: (202, 14)
+Shape do arquivo sem peso fetal: (202, 13)
+
+Colunas do arquivo com peso fetal: ['IDADE GESTACIO0L ', 'IDADE MATER0', 'Peso da placenta (g)', 'Comprimento da placenta (cm)', 'Diametro da placenta (cm)', 'Espessura da placenta (cm)', 'Peso do feto (g)', 'Eixo crânio-sacral (cm)', 'Eixo crânio-podálico (cm)', 'Comprimento do pé direito (cm)', 'Cordão comprimento (cm)', 'Cordão diâmetro (cm)', 'Cordão Localização', 'Cordão Quantidade de vasos']
+
+Colunas do arquivo sem peso fetal: ['IDADE GESTACIO0L ', 'IDADE MATER0', 'Peso da placenta (g)', 'Comprimento da placenta (cm)', 'Diametro da placenta (cm)', 'Espessura da placenta (cm)', 'Eixo crânio-sacral (cm)', 'Eixo crânio-podálico (cm)', 'Comprimento do pé direito (cm)', 'Cordão comprimento (cm)', 'Cordão diâmetro (cm)', 'Cordão Localização', 'Cordão Quantidade de vasos']
+
+======================================================================
+CRIANDO PAIRPLOT PARA 14 VARIÁVEIS (COM PESO FETAL)...
+======================================================================
+✓ Pairplot das 14 variáveis salvo como 'pairplot_14_variaveis.png'
+
+======================================================================
+CRIANDO PAIRPLOT PARA 13 VARIÁVEIS (SEM PESO FETAL)...
+======================================================================
+✓ Pairplot das 13 variáveis salvo como 'pairplot_13_variaveis.png'
+
+======================================================================
+CALCULANDO E CRIANDO MAPAS DE CALOR DE CORRELAÇÕES...
+======================================================================
+
+--- MAPAS DE CALOR - 14 VARIÁVEIS ---
+✓ Mapas de calor para 14 variáveis salvos como 'heatmap_correlacoes_14_variaveis.png'
+
+--- MAPAS DE CALOR - 13 VARIÁVEIS ---
+✓ Mapas de calor para 13 variáveis salvos como 'heatmap_correlacoes_13_variaveis.png'
+
+======================================================================
+SALVANDO DADOS DE CORRELAÇÃO EM ARQUIVOS CSV...
+======================================================================
+✓ Arquivos CSV de correlação salvos com sucesso!
+
+======================================================================
+RESUMO DA ANÁLISE
+======================================================================
+
+Total de observações (14 variáveis): 202
+Total de observações (13 variáveis): 202
+
+
+=== ANÁLISE CONCLUÍDA COM SUCESSO! ===
+
+Arquivos gerados:
+1. pairplot_14_variaveis.png - Pairplot com 14 variáveis
+2. pairplot_13_variaveis.png - Pairplot com 13 variáveis
+3. heatmap_correlacoes_14_variaveis.png - Correlações (Pearson, Kendall, Spearman, ξ) - 14 variáveis
+4. heatmap_correlacoes_13_variaveis.png - Correlações (Pearson, Kendall, Spearman, ξ) - 13 variáveis
+
+Arquivos CSV gerados:
+5. correlacao_pearson_14.csv
+6. correlacao_kendall_14.csv
+7. correlacao_spearman_14.csv
+8. correlacao_xi_14.csv
+9. correlacao_pearson_13.csv
+10. correlacao_kendall_13.csv
+11. correlacao_spearman_13.csv
+12. correlacao_xi_13.csv

@@ -1,0 +1,12 @@
+-rw-r--r-- 1 root root 1.8K Jan 31 13:31 correlacao_kendall_13.csv
+-rw-r--r-- 1 root root 2.1K Jan 31 13:31 correlacao_kendall_14.csv
+-rw-r--r-- 1 root root 1.8K Jan 31 13:31 correlacao_pearson_13.csv
+-rw-r--r-- 1 root root 2.1K Jan 31 13:31 correlacao_pearson_14.csv
+-rw-r--r-- 1 root root 1.8K Jan 31 13:31 correlacao_spearman_13.csv
+-rw-r--r-- 1 root root 2.1K Jan 31 13:31 correlacao_spearman_14.csv
+-rw-r--r-- 1 root root 1.8K Jan 31 13:31 correlacao_xi_13.csv
+-rw-r--r-- 1 root root 2.1K Jan 31 13:31 correlacao_xi_14.csv
+-rw-r--r-- 1 root root 879K Jan 31 13:31 heatmap_correlacoes_13_variaveis.png
+-rw-r--r-- 1 root root 887K Jan 31 13:31 heatmap_correlacoes_14_variaveis.png
+-rw-r--r-- 1 root root 1.5M Jan 31 13:31 pairplot_13_variaveis.png
+-rw-r--r-- 1 root root 1.9M Jan 31 13:31 pairplot_14_variaveis.png

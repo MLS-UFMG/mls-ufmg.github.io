@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise de Correlações e Clusterização - Dados Fetais</title>
+
+  <!-- Estilos da página de Correlações -->
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+    }
+    
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    h1 {
+        color: #667eea;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    
+    h2 {
+        color: #764ba2;
+        font-size: 1.8em;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        padding-left: 20px;
+        border-left: 5px solid #667eea;
+    }
+    
+    .summary {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+    
+    .summary h3 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+    
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    
+    .summary-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .summary-item strong {
+        color: #667eea;
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    .section {
+        margin-bottom: 50px;
+    }
+    
+    .visualization {
+        margin-bottom: 40px;
+    }
+    
+    .visualization h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+    }
+    
+    .image-container {
+        text-align: center;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .image-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .correlation-info {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+    }
+    
+    .correlation-info p {
+        margin: 5px 0;
+        color: #856404;
+    }
+    
+    .correlation-info strong {
+        color: #856404;
+    }
+    
+    .download-section {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 30px;
+    }
+    
+    .download-section h3 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+    
+    .download-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+    
+    .download-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .download-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .download-item a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .download-item a:hover {
+        color: #764ba2;
+    }
+    
+    .file-icon {
+        font-size: 1.5em;
+    }
+    
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid #667eea;
+        color: #666;
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 1.8em;
+        }
+        
+        h2 {
+            font-size: 1.4em;
+        }
+    }
+  </style>
+
+  <!-- Estilos da página de Clusterização -->
+  <style>
+    /* Ajustes para a parte de clusterização */
+    body.cluster-part {
+        background: linear-gradient(135deg, #1a1a1e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .container.cluster-part {
+        background: rgba(255, 255, 255, 0.95);
+        color: #333;
+    }
+
+    .correlations h1, .correlations h2 {
+        color: #667eea !important;
+    }
+
+    .cluster-part h1, .cluster-part h2 {
+        color: #1a1a2e !important;
+    }
+
+    .summary.cluster-summary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .summary.cluster-summary .summary-item {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .method-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .method-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .method-card h4 {
+        color: #1a1a2e;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+    
+    .method-card .metric {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .method-card .metric strong {
+        color: #667eea;
+    }
+    
+    .method-card .metric .value {
+        font-weight: 600;
+        color: #0f3460;
+    }
+    
+    .best-method {
+        border: 3px solid #667eea;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    }
+    
+    .best-method h4 {
+        color: #667eea;
+    }
+    
+    .best-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        margin-left: 10px;
+    }
+    
+    .cluster-analysis {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+    }
+    
+    .cluster-analysis h4 {
+        color: #856404;
+        margin-bottom: 10px;
+    }
+    
+    .cluster-analysis p {
+        margin: 5px 0;
+        color: #856404;
+    }
+    
+    .comparison-section {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 30px;
+    }
+    
+    .info-box {
+        background: #e7f3ff;
+        border-left: 4px solid #2196F3;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+    }
+    
+    .info-box h4 {
+        color: #1976D2;
+        margin-bottom: 8px;
+    }
+  </style>
+
+  <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+
+<body>
+
+  <!-- ==================== PARTE 1: ANÁLISE DE CORRELAÇÕES ==================== -->
+  <div class="container correlations">
+
+    <header>
+      <h1>📊 Análise de Correlações</h1>
+      <p class="c528">Estudo abrangente de 14 variáveis biométricas fetais dos dados de 217 fetos humanos abortados
+        durante a primeira metade da gravides. A tabela com os dados originais foi limpa removendo todas as linhas que
+        não
+        apresentavam dados de Peso do Feto, ou faltavam dados de pelo menos 4 variáveis, depois os dados foram normalizados pelo Peso do Feto, resultando numa tabela para 202
+        fetos humanos abortados (Dados limpos). Na tabela dos dados limpos foi feita uma imputação dos dados faltantes usando o modelo MICE (Multiple
+        Imputation by Chained Equations) implementado no sklearn.impute.IterativeImputer e creiada uma nova tabela chamada Dados imputados.</p>
+    </header>
+
+    <div class="summary">
+      <h3>📋 Resumo do Conjunto de Dados</h3>
+      <div class="summary-grid">
+        <div class="summary-item"><strong>Observações</strong>
+          202 registros
+        </div>
+        <div class="summary-item"><strong>Variáveis (Dados limpos)</strong>
+          14 variáveis
+        </div>
+        <div class="summary-item"><strong>Variáveis (Dados imputados)</strong>
+          13 variáveis
+        </div>
+        <div class="summary-item"><strong>Métodos de Correlação</strong>
+          Pearson, Kendall, Spearman, ξ (Xi)
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 1. Pairplot - 14 Variáveis (Dados limpos)</h2>
+      <div class="visualization">
+        <div class="image-container"><img src="pairplot_14_variaveis.png" alt="Pairplot 14 variáveis" /></div>
+        <div class="correlation-info">
+          <p><strong>📝 Análise:</strong> O pairplot mostra as relações bivariadas entre todas as 14 variáveis,
+            incluindo
+            o peso fetal. A diagonal apresenta histogramas individuais de cada variável.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 2. Pairplot - 13 Variáveis (Dados imputados)</h2>
+      <div class="visualization">
+        <div class="image-container"><img src="pairplot_13_variaveis.png" alt="Pairplot 13 variáveis" /></div>
+        <div class="correlation-info">
+          <p><strong>📝 Análise:</strong> Pairplot com 13 variáveis, excluindo o peso fetal. Permite visualizar as
+            correlações entre as medidas biométricas maternas e placentares.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔥 3. Mapas de Calor de Correlações - Dados limpos</h2>
+      <div class="visualization">
+        <h3>Quatro Métodos de Correlação</h3>
+        <div class="image-container"><img src="heatmap_correlacoes_14_variaveis.png" alt="Heatmap 14 variáveis" /></div>
+        <div class="correlation-info">
+          <p><strong>📊 Pearson:</strong> Mede correlação linear, sensível a outliers</p>
+          <p><strong>📊 Kendall:</strong> Mede correlação de rank baseada em ordem</p>
+          <p><strong>📊 Spearman:</strong> Correlação de rank não-paramétrica</p>
+          <p><strong>📊 ξ (Xi):</strong> Medida baseada em copulas para dependência não-linear</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔥 4. Mapas de Calor de Correlações - Dados imputados</h2>
+      <div class="visualization">
+        <h3>Quatro Métodos de Correlação</h3>
+        <div class="image-container"><img src="heatmap_correlacoes_13_variaveis.png" alt="Heatmap 13 variáveis" /></div>
+        <div class="correlation-info">
+          <p><strong>📝 Análise:</strong> Mesmas medidas de correlação aplicadas ao conjunto sem peso fetal, permitindo
+            comparar padrões de dependência.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="download-section">
+      <h3>💾 Arquivos para Download</h3>
+      <div class="download-grid">
+        <div class="download-item"><a href="pairplot_14_variaveis.png" download=""><span class="file-icon">📈</span>
+            pairplot_14_variaveis.png
+          </a></div>
+        <div class="download-item"><a href="pairplot_13_variaveis.png" download=""><span class="file-icon">📈</span>
+            pairplot_13_variaveis.png
+          </a></div>
+        <div class="download-item"><a href="heatmap_correlacoes_14_variaveis.png" download=""><span
+              class="file-icon">🔥</span>
+            heatmap_14_variaveis.png
+          </a></div>
+        <div class="download-item"><a href="heatmap_correlacoes_13_variaveis.png" download=""><span
+              class="file-icon">🔥</span>
+            heatmap_13_variaveis.png
+          </a></div>
+        <div class="download-item"><a href="correlacao_pearson_14.csv" download=""><span class="file-icon">📊</span>
+            pearson_14.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_kendall_14.csv" download=""><span class="file-icon">📊</span>
+            kendall_14.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_spearman_14.csv" download=""><span class="file-icon">📊</span>
+            spearman_14.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_xi_14.csv" download=""><span class="file-icon">📊</span>
+            xi_14.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_pearson_13.csv" download=""><span class="file-icon">📊</span>
+            pearson_13.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_kendall_13.csv" download=""><span class="file-icon">📊</span>
+            kendall_13.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_spearman_13.csv" download=""><span class="file-icon">📊</span>
+            spearman_13.csv
+          </a></div>
+        <div class="download-item"><a href="correlacao_xi_13.csv" download=""><span class="file-icon">📊</span>
+            xi_13.csv
+          </a></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>📅 Análise gerada em 2024 | Dados: dados_limpos_divididos_peso_feto.xlsx e
+        dados_limpos_divididos_sem_peso_imputados.xlsx</p>
+      <p class="c1900">💡 Dica: Clique nas imagens para visualizar em tamanho completo</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== PARTE 2: CLUSTERIZAÇÃO ==================== -->
+  <div class="container cluster-part">
+
+    <header>
+      <h1>🎯 Clusterização - Unsupervised ML</h1>
+      <p style="color: #666; font-size: 1.1em; margin-top: 10px;">
+        Análise de agrupamentos usando algoritmos de aprendizado de máquina não supervisionado
+      </p>
+    </header>
+    
+    <div class="summary cluster-summary">
+      <h3>📋 Resumo da Análise</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <strong>📊 Dataset 1</strong>
+          14 Variáveis (Com Peso Fetal)
+          <br><small>141 observações</small>
+        </div>
+        <div class="summary-item">
+          <strong>📊 Dataset 2</strong>
+          13 Variáveis (Sem Peso Fetal)
+          <br><small>202 observações</small>
+        </div>
+        <div class="summary-item">
+          <strong>🔬 Algoritmos</strong>
+          K-Means, Hierarchical, GMM, DBSCAN
+        </div>
+        <div class="summary-item">
+          <strong>📈 Métricas</strong>
+          Silhouette, Calinski-Harabasz, Davies-Bouldin
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>📚 Métodos de Clusterização Utilizados</h2>
+      <div class="info-box">
+        <h4>💡 Sobre os Métodos</h4>
+        <p><strong>K-Means:</strong> Agrupa dados em K clusters minimizando a variância intra-cluster. Rápido e eficiente para grandes conjuntos de dados.</p>
+        <p><strong>Hierarchical Clustering:</strong> Constrói uma hierarquia de clusters, visualizada através de dendrogramas. Útil para entender a estrutura dos dados.</p>
+        <p><strong>Gaussian Mixture Models (GMM):</strong> Assume que os dados são gerados a partir de uma mistura de distribuições gaussianas. Pode modelar clusters elípticos.</p>
+        <p><strong>DBSCAN:</strong> Algoritmo baseado em densidade que identifica clusters de forma arbitrária e detecta outliers como ruído.</p>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>🎯 Dataset 1: Dados limpos - 14 Variáveis (Com Peso Fetal)</h2>
+      <div class="dataset-section">
+        <div class="info-box">
+          <h4>📊 Informações do Dataset</h4>
+          <p><strong>Observações após limpeza:</strong> 141</p>
+          <p><strong>PC1 (76.33%) + PC2 (9.34%) = 85.68% variância explicada</strong></p>
+          <p><strong>Número ótimo de clusters:</strong> 2 (Silhouette Score)</p>
+        </div>
+        
+        <div class="visualization">
+          <h3>Elbow Method - Dataset 1</h3>
+          <div class="image-container">
+            <img src="elbow_method_14_variaveis_com_peso_fetal.png" alt="Elbow Method 14 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: elbow_method_14_variaveis_com_peso_fetal.png</div>
+          </div>
+        </div>
+        
+        <h3>🏆 Comparação de Métodos - Dataset 1</h3>
+        <div class="methods-grid">
+          <div class="method-card best-method">
+            <h4>Hierarchical Clustering <span class="best-badge">🏆 MELHOR</span></h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.8837</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">185.52</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.5627</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>K-Means</h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.8708</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">198.16</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.6214</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>Gaussian Mixture Models</h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.8708</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">198.16</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.6214</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>DBSCAN</h4>
+            <div class="metric">
+              <strong>Clusters:</strong>
+              <span class="value">1</span>
+            </div>
+            <div class="metric">
+              <strong>Noise Points:</strong>
+              <span class="value">34</span>
+            </div>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.5152</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="cluster-analysis">
+          <h4>📈 Análise dos Clusters (Hierarchical)</h4>
+          <p><strong>Cluster 0:</strong> 138 observações (97.9%) - Cluster principal com medidas típicas</p>
+          <p><strong>Cluster 1:</strong> 3 observações (2.1%) - Cluster pequeno com valores extremos (outliers)</p>
+          <p><strong>Interpretação:</strong> O algoritmo identificou um cluster majoritário e um pequeno grupo de casos atípicos com valores significativamente maiores em todas as variáveis.</p>
+        </div>
+        
+        <div class="visualization">
+          <h3>Visualização dos Clusters - Dataset 1</h3>
+          <div class="image-container">
+            <img src="clusters_hierarchical_14_variaveis_com_peso_fetal.png" alt="Clusters Hierarchical 14 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: clusters_hierarchical_14_variaveis_com_peso_fetal.png</div>
+          </div>
+        </div>
+        
+        <div class="visualization">
+          <h3>Dendrograma - Dataset 1</h3>
+          <div class="image-container">
+            <img src="dendrograma_14_variaveis_com_peso_fetal.png" alt="Dendrograma 14 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: dendrograma_14_variaveis_com_peso_fetal.png</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>🎯 Dataset 2: Dados imputados - 13 Variáveis (Sem Peso Fetal)</h2>
+      <div class="dataset-section">
+        <div class="info-box">
+          <h4>📊 Informações do Dataset</h4>
+          <p><strong>Observações após limpeza:</strong> 202</p>
+          <p><strong>PC1 (69.38%) + PC2 (12.65%) = 82.03% variância explicada</strong></p>
+          <p><strong>Número ótimo de clusters:</strong> 2 (Silhouette Score)</p>
+        </div>
+        
+        <div class="visualization">
+          <h3>Elbow Method - Dataset 2</h3>
+          <div class="image-container">
+            <img src="elbow_method_13_variaveis_sem_peso_fetal.png" alt="Elbow Method 13 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: elbow_method_13_variaveis_sem_peso_fetal.png</div>
+          </div>
+        </div>
+        
+        <h3>🏆 Comparação de Métodos - Dataset 2</h3>
+        <div class="methods-grid">
+          <div class="method-card best-method">
+            <h4>K-Means <span class="best-badge">🏆 MELHOR</span></h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.8389</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">214.63</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.7967</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>Hierarchical Clustering</h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.7877</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">178.55</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.9282</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>Gaussian Mixture Models</h4>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.8330</span>
+            </div>
+            <div class="metric">
+              <strong>Calinski-Harabasz:</strong>
+              <span class="value">214.05</span>
+            </div>
+            <div class="metric">
+              <strong>Davies-Bouldin:</strong>
+              <span class="value">0.8113</span>
+            </div>
+          </div>
+          
+          <div class="method-card">
+            <h4>DBSCAN</h4>
+            <div class="metric">
+              <strong>Clusters:</strong>
+              <span class="value">1</span>
+            </div>
+            <div class="metric">
+              <strong>Noise Points:</strong>
+              <span class="value">58</span>
+            </div>
+            <div class="metric">
+              <strong>Silhouette Score:</strong>
+              <span class="value">0.5305</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="cluster-analysis">
+          <h4>📈 Análise dos Clusters (K-Means)</h4>
+          <p><strong>Cluster 0:</strong> 192 observações (95.0%) - Cluster principal com medidas típicas</p>
+          <p><strong>Cluster 1:</strong> 10 observações (5.0%) - Cluster pequeno com valores extremos (outliers)</p>
+          <p><strong>Interpretação:</strong> Similar ao dataset anterior, o K-Means identificou um cluster majoritário e um pequeno grupo de casos atípicos com valores significativamente maiores.</p>
+        </div>
+        
+        <div class="visualization">
+          <h3>Visualização dos Clusters - Dataset 2</h3>
+          <div class="image-container">
+            <img src="clusters_kmeans_13_variaveis_sem_peso_fetal.png" alt="Clusters K-Means 13 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: clusters_kmeans_13_variaveis_sem_peso_fetal.png</div>
+          </div>
+        </div>
+        
+        <div class="visualization">
+          <h3>Dendrograma - Dataset 2</h3>
+          <div class="image-container">
+            <img src="dendrograma_13_variaveis_sem_peso_fetal.png" alt="Dendrograma 13 variáveis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: dendrograma_13_variaveis_sem_peso_fetal.png</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="comparison-section">
+        <h2>🔍 Comparação Geral - Silhouette Scores</h2>
+        <div class="visualization">
+          <div class="image-container">
+            <img src="comparacao_silhouette_scores.png" alt="Comparação Silhouette Scores" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="error-message" style="display: none;">⚠️ Imagem não encontrada: comparacao_silhouette_scores.png</div>
+          </div>
+        </div>
+        <div class="info-box">
+          <h4>📊 Principais Conclusões</h4>
+          <p><strong>Hierarchical Clustering</strong> teve o melhor desempenho no dataset de 14 variáveis (Silhouette: 0.8837)</p>
+          <p><strong>K-Means</strong> teve o melhor desempenho no dataset de 13 variáveis (Silhouette: 0.8389)</p>
+          <p><strong>DBSCAN</strong> identificou muitos pontos como ruído em ambos os datasets, sugerindo que a estrutura dos dados não forma clusters densos bem definidos</p>
+          <p>Ambos os datasets apresentam um padrão claro de um cluster majoritário e um pequeno grupo de outliers</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="download-section">
+      <h3>💾 Arquivos para Download</h3>
+      <div class="download-grid">
+        <div class="download-item">
+          <a href="elbow_method_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">📈</span>
+            Elbow Method - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="elbow_method_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">📈</span>
+            Elbow Method - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_kmeans_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            K-Means - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_kmeans_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            K-Means - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_hierarchical_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            Hierarchical - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_hierarchical_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            Hierarchical - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_gmm_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            GMM - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_gmm_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            GMM - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_dbscan_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            DBSCAN - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_dbscan_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">🎯</span>
+            DBSCAN - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="dendrograma_14_variaveis_com_peso_fetal.png" download>
+            <span class="file-icon">🌳</span>
+            Dendrograma - 14 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="dendrograma_13_variaveis_sem_peso_fetal.png" download>
+            <span class="file-icon">🌳</span>
+            Dendrograma - 13 Variáveis
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="comparacao_silhouette_scores.png" download>
+            <span class="file-icon">📊</span>
+            Comparação Silhouette Scores
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_resultados_14_variaveis_com_peso_fetal.xlsx" download>
+            <span class="file-icon">📋</span>
+            Resultados - 14 Variáveis (Excel)
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="clusters_resultados_13_variaveis_sem_peso_fetal.xlsx" download>
+            <span class="file-icon">📋</span>
+            Resultados - 13 Variáveis (Excel)
+          </a>
+        </div>
+        <div class="download-item">
+          <a href="resumo_geral_clusterizacao.xlsx" download>
+            <span class="file-icon">📊</span>
+            Resumo Geral (Excel)
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>📅 Análise gerada em 2024 | Algoritmos: K-Means, Hierarchical, GMM, DBSCAN</p>
+      <p style="margin-top: 10px;">💡 Dica: Clique nas imagens para visualizar em tamanho completo</p>
+      <p style="margin-top: 10px;">🔬 Métricas utilizadas: Silhouette Score, Calinski-Harabasz Index, Davies-Bouldin Index</p>
+    </footer>
+
+  </div>
+
+  
+
+</body>
+</html>

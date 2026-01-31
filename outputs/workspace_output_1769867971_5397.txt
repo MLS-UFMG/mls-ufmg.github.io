@@ -1,0 +1,173 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+================================================================================
+CLUSTERIZAÇÃO - APRENDIZADO DE MÁQUINA NÃO SUPERVISIONADO
+================================================================================
+
+📊 Dados carregados:
+  - Dataset com peso fetal: (202, 14) (14 variáveis)
+  - Dataset sem peso fetal: (202, 13) (13 variáveis)
+
+
+################################################################################
+# ANÁLISE DE CLUSTERIZAÇÃO: 14 Variáveis (Com Peso Fetal)
+################################################################################
+
+======================================================================
+PREPARANDO DADOS: 14 Variáveis (Com Peso Fetal)
+======================================================================
+  - Observações após limpeza: 141
+  - Variância explicada pelo PCA: 85.68%
+    PC1: 76.33%
+    PC2: 9.34%
+
+  🔍 Encontrando número ótimo de clusters...
+    - Elbow Method sugere: 6 clusters
+    - Silhouette Score sugere: 2 clusters
+  ✓ Elbow Method salvo
+
+  📊 Usando 2 clusters para análise
+
+  1️⃣  K-Means Clustering...
+    ✓ K-Means concluído - Silhouette: 0.8708
+
+  2️⃣  Hierarchical Clustering...
+    ✓ Hierarchical concluído - Silhouette: 0.8837
+
+  3️⃣  Gaussian Mixture Models (GMM)...
+    ✓ GMM concluído - Silhouette: 0.8708
+
+  4️⃣  DBSCAN Clustering...
+    ✓ DBSCAN concluído - 1 clusters, 34 noise points
+
+  🏆 Melhor método: Hierarchical (Silhouette: 0.8837)
+
+  📈 Análise dos Clusters - Hierarchical:
+  ======================================================================
+
+  Distribuição por cluster:
+    Cluster 0: 138 observações (97.9%)
+    Cluster 1: 3 observações (2.1%)
+
+  Estatísticas por cluster:
+        IDADE GESTACIO0L            IDADE MATER0            Peso da placenta (g)            Comprimento da placenta (cm)           Diametro da placenta (cm)           Espessura da placenta (cm)           Peso do feto (g)            Eixo crânio-sacral (cm)           Eixo crânio-podálico (cm)           Comprimento do pé direito (cm)           Cordão comprimento (cm)           Cordão diâmetro (cm)           Cordão Localização           Cordão Quantidade de vasos          
+                     mean       std         mean        std                 mean        std                         mean       std                      mean       std                       mean       std             mean        std                    mean       std                      mean       std                           mean       std                    mean       std                 mean       std               mean       std                       mean       std
+Cluster                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+0                0.405232  0.592792     0.950243   1.500400             1.415372   1.945588                     0.255273  0.387485                  0.168402  0.252413                    0.05543  0.101130       113.655000  90.540483                0.221802  0.291645                  0.304161  0.409241                       0.035889  0.047117                0.310884  0.387775             0.012205  0.016710            0.00962  0.028719                   0.066996  0.110101
+1                8.391608  2.762902    22.727273  11.818182            14.968531  12.821831                     5.078089  2.264710                  3.079254  0.618963                    1.39627  0.107049         1.533333   0.585947                4.079254  1.666704                  5.315851  2.034551                       0.641026  0.333643                2.646853  1.456624             0.202797  0.062155            0.30303  0.524864                   1.223776  1.160186
+
+  📊 Comparação de Métricas:
+    K-Means:
+      Silhouette: 0.8708
+      Calinski-Harabasz: 198.16
+      Davies-Bouldin: 0.6214
+    Hierarchical:
+      Silhouette: 0.8837
+      Calinski-Harabasz: 185.52
+      Davies-Bouldin: 0.5627
+    GMM:
+      Silhouette: 0.8708
+      Calinski-Harabasz: 198.16
+      Davies-Bouldin: 0.6214
+    DBSCAN:
+      Silhouette: 0.5152
+      Calinski-Harabasz: 43.72
+      Davies-Bouldin: 1.2448
+
+
+################################################################################
+# ANÁLISE DE CLUSTERIZAÇÃO: 13 Variáveis (Sem Peso Fetal)
+################################################################################
+
+======================================================================
+PREPARANDO DADOS: 13 Variáveis (Sem Peso Fetal)
+======================================================================
+  - Observações após limpeza: 202
+  - Variância explicada pelo PCA: 82.03%
+    PC1: 69.38%
+    PC2: 12.65%
+
+  🔍 Encontrando número ótimo de clusters...
+    - Elbow Method sugere: 5 clusters
+    - Silhouette Score sugere: 2 clusters
+  ✓ Elbow Method salvo
+
+  📊 Usando 2 clusters para análise
+
+  1️⃣  K-Means Clustering...
+    ✓ K-Means concluído - Silhouette: 0.8389
+
+  2️⃣  Hierarchical Clustering...
+    ✓ Hierarchical concluído - Silhouette: 0.7877
+
+  3️⃣  Gaussian Mixture Models (GMM)...
+    ✓ GMM concluído - Silhouette: 0.8330
+
+  4️⃣  DBSCAN Clustering...
+    ✓ DBSCAN concluído - 1 clusters, 58 noise points
+
+  🏆 Melhor método: K-Means (Silhouette: 0.8389)
+
+  📈 Análise dos Clusters - K-Means:
+  ======================================================================
+
+  Distribuição por cluster:
+    Cluster 0: 192 observações (95.0%)
+    Cluster 1: 10 observações (5.0%)
+
+  Estatísticas por cluster:
+        IDADE GESTACIO0L            IDADE MATER0           Peso da placenta (g)           Comprimento da placenta (cm)           Diametro da placenta (cm)          Espessura da placenta (cm)           Eixo crânio-sacral (cm)           Eixo crânio-podálico (cm)           Comprimento do pé direito (cm)           Cordão comprimento (cm)           Cordão diâmetro (cm)           Cordão Localização           Cordão Quantidade de vasos          
+                     mean       std         mean       std                 mean       std                         mean       std                      mean      std                       mean       std                    mean       std                      mean       std                           mean       std                    mean       std                 mean       std               mean       std                       mean       std
+Cluster                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+0                0.526348  0.721364     1.416656  2.554371             1.460912  1.468517                     0.337468  0.519324                  0.230916  0.35870                   0.082610  0.145423                0.256200  0.273461                  0.341474  0.347183                       0.040286  0.044711                0.247476  0.314245             0.009885  0.012569           0.006080  0.020601                   0.049161  0.075106
+1                7.055302  2.619774    18.903380  9.938639            14.055418  7.564058                     4.622835  2.282893                  3.254148  1.62151                   1.149449  0.458120                2.668535  1.280956                  3.492748  1.606082                       0.378441  0.248154                1.210645  1.421367             0.101432  0.098527           0.172979  0.325943                   0.501599  0.787931
+
+  📊 Comparação de Métricas:
+    K-Means:
+      Silhouette: 0.8389
+      Calinski-Harabasz: 214.63
+      Davies-Bouldin: 0.7967
+    Hierarchical:
+      Silhouette: 0.7877
+      Calinski-Harabasz: 178.55
+      Davies-Bouldin: 0.9282
+    GMM:
+      Silhouette: 0.8330
+      Calinski-Harabasz: 214.05
+      Davies-Bouldin: 0.8113
+    DBSCAN:
+      Silhouette: 0.5305
+      Calinski-Harabasz: 68.86
+      Davies-Bouldin: 1.1895
+
+
+################################################################################
+# CRIANDO VISUALIZAÇÕES COMPARATIVAS
+################################################################################
+  ✓ Gráfico comparativo salvo
+
+
+################################################################################
+# SALVANDO RESULTADOS
+################################################################################
+  ✓ Resultados salvos: clusters_resultados_14_Variáveis_Com_Peso_Fetal.xlsx
+  ✓ Resultados salvos: clusters_resultados_13_Variáveis_Sem_Peso_Fetal.xlsx
+  ✓ Resumo geral salvo: resumo_geral_clusterizacao.xlsx
+
+
+================================================================================
+✅ ANÁLISE DE CLUSTERIZAÇÃO CONCLUÍDA COM SUCESSO!
+================================================================================
+
+📁 Arquivos gerados:
+  1. elbow_method_*.png - Gráficos do Elbow Method
+  2. clusters_kmeans_*.png - Visualização dos clusters K-Means
+  3. clusters_hierarchical_*.png - Visualização dos clusters Hierarchical
+  4. clusters_gmm_*.png - Visualização dos clusters GMM
+  5. clusters_dbscan_*.png - Visualização dos clusters DBSCAN
+  6. dendrograma_*.png - Dendrogramas
+  7. comparacao_silhouette_scores.png - Comparação de métodos
+  8. clusters_resultados_*.xlsx - Resultados com labels
+  9. resumo_geral_clusterizacao.xlsx - Resumo comparativo

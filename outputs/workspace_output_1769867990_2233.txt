@@ -1,0 +1,16 @@
+-rw-r--r-- 1 root root  94K Jan 31 13:59 clusters_dbscan_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root  83K Jan 31 13:59 clusters_dbscan_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root 114K Jan 31 13:59 clusters_gmm_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root  95K Jan 31 13:59 clusters_gmm_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root 110K Jan 31 13:59 clusters_hierarchical_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root  93K Jan 31 13:59 clusters_hierarchical_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root 109K Jan 31 13:59 clusters_kmeans_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root  90K Jan 31 13:59 clusters_kmeans_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root  36K Jan 31 13:59 clusters_resultados_13_Variáveis_Sem_Peso_Fetal.xlsx
+-rw-r--r-- 1 root root  28K Jan 31 13:59 clusters_resultados_14_Variáveis_Com_Peso_Fetal.xlsx
+-rw-r--r-- 1 root root  98K Jan 31 13:59 comparacao_silhouette_scores.png
+-rw-r--r-- 1 root root  72K Jan 31 13:59 dendrograma_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root  67K Jan 31 13:59 dendrograma_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root 122K Jan 31 13:59 elbow_method_13_Variáveis_Sem_Peso_Fetal.png
+-rw-r--r-- 1 root root 116K Jan 31 13:59 elbow_method_14_Variáveis_Com_Peso_Fetal.png
+-rw-r--r-- 1 root root 5.4K Jan 31 13:59 resumo_geral_clusterizacao.xlsx

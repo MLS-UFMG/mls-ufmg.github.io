@@ -1,0 +1,3 @@
+clusters_resultados_13_variaveis_sem_peso_fetal.xlsx
+clusters_resultados_14_variaveis_com_peso_fetal.xlsx
+resumo_geral_clusterizacao.xlsx
